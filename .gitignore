@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and outputs (large, re-downloadable). Keep the folder, not the files.
+data/*
+!data/.gitkeep
+outputs/
+*.tif
+*.tiff
+*.nc
+*.grd
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Credentials (never commit)
+.netrc
+*.pem
+credentials*.json
