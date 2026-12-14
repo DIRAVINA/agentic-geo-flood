@@ -52,6 +52,9 @@ conda activate geoflood
 
 Install [Miniforge](https://github.com/conda-forge/miniforge) first if you don't have conda.
 
+On Windows: run these commands in the **Miniforge Prompt** (Start menu), not plain PowerShell, and
+clone into a short path such as `C:\work\agentic-geo-flood` to avoid long-path errors.
+
 **Option B: pip + venv (fine on Linux and macOS)**
 
 ```bash
