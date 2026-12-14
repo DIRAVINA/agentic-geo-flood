@@ -1,0 +1,17 @@
+# Step 1: data fetch. Later steps add LangGraph, Ollama client, Streamlit, PostGIS.
+# On Windows, prefer environment.yml (conda) because rasterio/GDAL wheels can be tricky.
+pystac-client>=0.8
+planetary-computer>=1.0
+rasterio>=1.3
+rioxarray>=0.15
+shapely>=2.0
+xarray>=2023.1
+numpy>=1.24
+pandas>=2.0
+pydantic>=2.5
+pyyaml>=6.0
+imdlib>=0.1.20
+requests>=2.31
+matplotlib>=3.7
+jupyterlab>=4.0
+pytest>=7.4

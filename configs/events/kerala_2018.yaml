@@ -1,0 +1,21 @@
+# Kerala floods, August 2018 (Kuttanad / Alappuzha - Chengannur area).
+# Chosen as the default demo event: very well documented, monsoon flood,
+# Sentinel-1 coverage before and during the peak, IMD rainfall available.
+# Change the bbox and dates to study another event; nothing else needs editing.
+id: kerala_2018
+name: Kerala floods, August 2018 (Alappuzha / Kuttanad)
+region: Alappuzha and Pathanamthitta districts, Kerala, India
+
+# AOI as [min_lon, min_lat, max_lon, max_lat] in EPSG:4326. Keep it small (<= ~50 km)
+# so downloads stay light on a laptop.
+bbox: [76.30, 9.20, 76.65, 9.55]
+
+# Sentinel-1 search windows. The script picks the scene closest to the flood
+# peak in `flood`, then the latest `pre` scene with the SAME relative orbit and
+# direction, so the two images are comparable for change detection.
+pre_window: ["2018-07-01", "2018-08-08"]
+flood_window: ["2018-08-15", "2018-08-24"]
+flood_peak: "2018-08-17"
+
+# Rainfall period (daily totals).
+rain_window: ["2018-08-01", "2018-08-31"]

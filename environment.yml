@@ -1,0 +1,26 @@
+# conda env create -f environment.yml
+# conda activate geoflood
+name: geoflood
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - gdal
+  - rasterio
+  - rioxarray
+  - shapely
+  - xarray
+  - numpy
+  - pandas
+  - pydantic>=2.5
+  - pyyaml
+  - requests
+  - matplotlib
+  - jupyterlab
+  - pytest
+  - pystac-client
+  - planetary-computer
+  - pip
+  - pip:
+      - imdlib
+      - -e .
