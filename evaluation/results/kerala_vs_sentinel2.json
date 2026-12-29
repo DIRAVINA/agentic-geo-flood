@@ -1,0 +1,21 @@
+{
+  "optical_scene": "S2B_43PFL_20180822_0_L2A",
+  "optical_date": "2018-08-22",
+  "clear_fraction": 0.845,
+  "all water, permanent water excluded": {
+    "precision": 0.855,
+    "recall": 0.778,
+    "f1": 0.814,
+    "iou": 0.687,
+    "accuracy": 0.891,
+    "pixels": 2521569
+  },
+  "all water, whole study area": {
+    "precision": 0.923,
+    "recall": 0.879,
+    "f1": 0.9,
+    "iou": 0.819,
+    "accuracy": 0.913,
+    "pixels": 3172162
+  }
+}

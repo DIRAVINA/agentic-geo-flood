@@ -1,118 +1,109 @@
 # agentic-geo-flood
 
-An agentic AI framework for geospatial data **discovery, retrieval and integration**, with flood
-assessment as the first demonstration (research topic RES-IIRS-2026-003).
+A small, complete version of an agentic AI framework for finding, downloading, checking and combining
+geospatial data, demonstrated on flood assessment (problem statement RES-IIRS-2026-003).
 
-The guiding rule: **the LLM plans and chooses; deterministic code computes.** Agents (LangGraph +
-a local open model through Ollama) will decide which datasets to fetch and how to combine them.
-Every number (flood extent, slope, reprojection, validation) comes from GDAL / Rasterio / Xarray,
-never from model output.
+Type a request such as *"Assess the flood in Alappuzha, Kerala in August 2018"*. The system plans the work,
+picks datasets, downloads them from open repositories, checks them, switches source when one fails, and produces a
+flood map, a risk index and a full record of where every layer came from.
 
-Everything here is free: open data, no paid LLM API, no Google Earth Engine.
+**The language model plans. Ordinary GIS code computes.** Everything is free: open data, no accounts, no paid API,
+no Google Earth Engine.
 
-## Status
+![Flood assessment for Alappuzha](sample_outputs/kerala_2018/maps.png)
 
-| Step | What | State |
+## How it works
+
+![Agents](docs/figures/architecture.png)
+
+| Agent | File | What it does |
 | --- | --- | --- |
-| 1 | Repo skeleton + manual data fetch for one past flood (Baseline 1) | **this step** |
-| 2 | Deterministic tools: S1 calibration, flood mask, slope/HAND, validation + tests | next |
-| 3 | Dataset registry (PostGIS) | |
-| 4 | Agent graph v0 (Planner, Discovery, Retrieval, Validator) with Ollama | |
-| 5 | Streamlit demo + first evaluation numbers | |
+| Planning | `agents/planner.py` | Turns the request into place, dates and variables, using a local model (Ollama) or rules. Coordinates always come from `configs/places.yaml` |
+| Discovery | `agents/discovery.py` | Scores every dataset in `configs/registry.yaml` by coverage, period, resolution and fitness |
+| Retrieval | `agents/retrieval.py`, `connectors.py` | Downloads only the study area, with retries, cache and provenance |
+| Validation | `agents/validation.py` | Opens each file and checks CRS, coverage, period and value range |
+| Geo-processing | `agents/processing.py` | Puts all layers on one 20 m UTM grid and maps water from radar |
+| Risk assessment | `agents/risk.py` | Combines hazard and exposure into a simple index |
+| Reporting | `agents/reporting.py` | Writes maps, `summary.md`, `manifest.json` and an SQLite catalogue |
 
-## Default event: Kerala floods, August 2018
+`orchestrator.py` connects them with LangGraph. Retrieval and validation form a loop: if a source fails or is rejected,
+the next-best one is tried.
 
-AOI: Alappuzha / Kuttanad and Chengannur (`[76.30, 9.20, 76.65, 9.55]`), a low-lying area that
-was under water for days. Config: [`configs/events/kerala_2018.yaml`](configs/events/kerala_2018.yaml).
-To study another event, copy that file, change the bbox and dates, and pass `--event <new_id>`.
+## Install
 
-## Data sources used in step 1
-
-| Layer | Source | Account needed |
-| --- | --- | --- |
-| Sentinel-1 GRD, VV + VH, before and during the flood | Microsoft Planetary Computer STAC (`sentinel-1-grd`) | No |
-| Copernicus DEM GLO-30 (30 m) | AWS Open Data bucket `copernicus-dem-30m` | No |
-| Daily rainfall | IMD 0.25° gridded via `imdlib`; fallback CHIRPS v2.0 via NOAA ERDDAP | No |
-
-Only the AOI is read from each cloud-optimised GeoTIFF, so a full run downloads tens of MB, not GB.
-The IMD yearly rainfall file (one per year, a few tens of MB) is cached in `data/_cache/`.
-
-## Setup
-
-You need Python 3.10 to 3.12 and Git.
-
-**Option A: conda (recommended, especially on Windows, because it installs GDAL cleanly)**
-
-```bash
-git clone https://github.com/DIRAVINA/agentic-geo-flood.git
-cd agentic-geo-flood
-conda env create -f environment.yml
-conda activate geoflood
-```
-
-Install [Miniforge](https://github.com/conda-forge/miniforge) first if you don't have conda.
-
-On Windows: run these commands in the **Miniforge Prompt** (Start menu), not plain PowerShell, and
-clone into a short path such as `C:\work\agentic-geo-flood` to avoid long-path errors.
-
-**Option B: pip + venv (fine on Linux and macOS)**
+You need Python 3.11 or newer and an internet connection.
 
 ```bash
 git clone https://github.com/DIRAVINA/agentic-geo-flood.git
 cd agentic-geo-flood
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+.venv\Scripts\activate            # Windows.  Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e .
+python -m pytest -q
 ```
 
-Check the install:
+## Run
 
 ```bash
-pytest -q
+python run.py "Assess the flood in Alappuzha, Kerala in August 2018" --planner rules
+streamlit run app/dashboard.py
 ```
 
-## Run step 1
+The first run for a new place downloads the data and takes about one to two minutes. Later runs use the cache.
+Results go to `outputs/`. The dashboard also shows the two finished runs in `sample_outputs/`, so it can be
+demonstrated straight away.
+
+### With the local language model (optional)
+
+Install [Ollama](https://ollama.com/download), then:
 
 ```bash
-python scripts/01_fetch_event_data.py                  # Kerala 2018 (default)
-python scripts/01_fetch_event_data.py --skip rain      # skip a step: s1, dem, rain
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+python run.py "Dharbanga floods July 2020, please include river levels" --planner llm
 ```
 
-Outputs in `data/kerala_2018/` (not committed to Git):
+If Ollama is not running, the default setting (`--planner auto`) uses the rules instead.
 
-| File | What |
+## Data sources
+
+| Variable | First choice | Fallback |
+| --- | --- | --- |
+| Rainfall | GPM IMERG daily (NASA POWER) | PERSIANN-CDR, then MERRA-2 |
+| Flood water | Sentinel-1 GRD radar | Sentinel-2 optical water index |
+| Elevation | Copernicus DEM GLO-30 | Copernicus DEM GLO-90 |
+| Permanent water | JRC Global Surface Water | ESA WorldCover water class |
+| Land cover | ESA WorldCover 2021 | ESA WorldCover 2020 |
+
+Bhuvan, IMD and CWC are listed in the registry but have no connector yet. If a request needs one of them, the
+report shows a gap.
+
+## Results
+
+| Test | Result |
 | --- | --- |
-| `s1_vv_pre.tif`, `s1_vh_pre.tif`, `s1_vv_flood.tif`, `s1_vh_flood.tif` | Sentinel-1 clipped to the AOI, EPSG:4326, ~10 m, raw DN (calibration is step 2) |
-| `dem_glo30.tif` | Copernicus DEM, EPSG:4326, ~30 m, metres |
-| `rain_daily.nc`, `rain_aoi_mean.csv` | Daily rainfall grid and AOI-mean series |
-| `manifest.json` | Provenance per layer: source, item id, date, CRS, resolution, licence, seconds |
-| `timing.csv` | Seconds per step: this is **Baseline 1** (manual retrieval) for the evaluation |
-| `quicklook.png` | All layers side by side, to check by eye |
+| Alappuzha, Kerala, 21 August 2018 | 140.7 km² of new flood water |
+| Darbhanga, Bihar, 23 July 2020 | 418.0 km² of new flood water (not checked against a reference) |
+| Alappuzha map against a Sentinel-2 image from the next day | IoU 0.69, precision 0.85, recall 0.78 (permanent water excluded) |
+| Water detection on 68 hand-labelled Sen1Floods11 tiles from India | IoU 0.51, F1 0.67 |
+| 20 injected data faults | complete system: 20 of 20 recovered. Without validation: 5 of 20 |
+| Planning, 22 valid requests | rules 17, Qwen3 4B 19 fully correct |
+| Planning, 8 requests that must be refused | rules 8, Qwen3 4B 8 refused |
 
-The pre and flood Sentinel-1 scenes are chosen from the **same relative orbit and pass direction**,
-so their backscatter can be compared directly for change detection. Open water is dark in VV, so
-flooded fields should look much darker in `s1_vv_flood` than in `s1_vv_pre`.
+The Qwen3 result was measured after adding a check that was designed from an earlier run on the same requests, so treat
+it as optimistic.
 
-## Repository layout
+Repeat the tests with the scripts in `evaluation/`. The report is in `docs/`.
 
-```
-configs/events/        one YAML per flood event (bbox + date windows)
-src/geoflood/
-  config.py            loads and validates event configs
-  provenance.py        per-layer provenance records (seed of the dataset registry)
-  fetch/               manual fetchers; they become agent tools in later steps
-    sentinel1.py
-    dem.py
-    rainfall.py
-scripts/               runnable steps, numbered in order
-tests/                 offline unit tests (pytest)
-notebooks/             exploration notebooks
-data/                  downloaded data (git-ignored)
-```
+## Limits
 
-## Licences of the data
+- Floods only. Landslide and earthquake requests are refused.
+- 12 study areas are defined. Add your own in `configs/places.yaml`.
+- Radar misses water under trees and between buildings, so flooded settlements are under-counted.
+- Flooded rice fields look the same as flood water.
+- The risk index uses assumed weights and has not been calibrated against damage records.
 
-Sentinel-1: Copernicus Sentinel data, free and open. Copernicus DEM GLO-30: © DLR e.V. 2010-2014 and
-© Airbus 2014-2018, provided under COPERNICUS by the EU and ESA. IMD gridded rainfall: cite Pai et al.
-(2014). CHIRPS: Funk et al. (2015), public domain.
+## Data licences
+
+Contains modified Copernicus Sentinel data (2018, 2020). Copernicus DEM: © DLR e.V. 2010-2014 and © Airbus 2014-2018,
+provided under COPERNICUS by the European Union and ESA. ESA WorldCover: CC BY 4.0. JRC Global Surface Water: Pekel et al.
+(2016). IMERG and MERRA-2: NASA. PERSIANN-CDR: NOAA. Test labels: Sen1Floods11, Bonafilia et al. (2020).

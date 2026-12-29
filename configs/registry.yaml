@@ -1,0 +1,192 @@
+# Repository capability registry.
+# Every entry describes a dataset the Discovery Agent may choose. `connector: null` means the
+# source is known but this prototype cannot download it, with the reason in `access_note`.
+# Such sources are reported as gaps and are never replaced with invented data.
+datasets:
+  - id: imerg_power
+    variable: rainfall
+    title: GPM IMERG daily precipitation (NASA POWER archive)
+    repository: AWS Open Data (nasa-power)
+    kind: time-series
+    resolution_m: 11000
+    start: 1998-01-01
+    end: null
+    latency_days: 200
+    coverage: [-180, -60, 180, 60]
+    access: open
+    connector: rain_power_imerg
+    licence: NASA open data
+  - id: persiann_cdr
+    variable: rainfall
+    title: PERSIANN-CDR daily precipitation v01r01
+    repository: AWS Open Data (NOAA CDR)
+    kind: time-series
+    resolution_m: 27000
+    start: 1983-01-01
+    end: null
+    latency_days: 200
+    coverage: [-180, -60, 180, 60]
+    access: open
+    connector: rain_persiann
+    licence: NOAA public domain
+  - id: merra2_power
+    variable: rainfall
+    title: MERRA-2 bias-corrected daily precipitation (NASA POWER archive)
+    repository: AWS Open Data (nasa-power)
+    kind: time-series
+    resolution_m: 55000
+    start: 1981-01-01
+    end: null
+    latency_days: 90
+    coverage: [-180, -90, 180, 90]
+    access: open
+    connector: rain_power_merra2
+    licence: NASA open data
+  - id: imd_gridded
+    variable: rainfall
+    title: IMD 0.25 degree gridded daily rainfall
+    repository: India Meteorological Department
+    kind: time-series
+    resolution_m: 27000
+    start: 1901-01-01
+    end: null
+    latency_days: 60
+    coverage: [66.5, 6.5, 100, 38.5]
+    access: open
+    connector: null
+    access_note: Open through the imdlib package. Not connected in this prototype.
+    licence: IMD, cite Pai et al. (2014)
+
+  - id: s1_grd_aws
+    variable: flood_radar
+    title: Sentinel-1 GRD IW, VV polarisation
+    repository: AWS Open Data (sentinel-s1-l1c)
+    kind: raster
+    resolution_m: 10
+    start: 2014-10-03
+    end: null
+    latency_days: 2
+    coverage: [-180, -90, 180, 90]
+    access: open
+    all_weather: true
+    connector: s1_grd
+    licence: Copernicus Sentinel data, free and open
+  - id: s2_l2a_cogs
+    variable: flood_radar
+    title: Sentinel-2 L2A water index (optical alternative)
+    repository: AWS Open Data (sentinel-cogs)
+    kind: raster
+    resolution_m: 20
+    start: 2017-01-01
+    end: null
+    latency_days: 2
+    coverage: [-180, -83, 180, 83]
+    access: open
+    all_weather: false
+    connector: s2_water
+    licence: Copernicus Sentinel data, free and open
+  - id: bhuvan_flood
+    variable: flood_radar
+    title: Bhuvan / NRSC flood inundation layers
+    repository: ISRO Bhuvan
+    kind: raster
+    resolution_m: 25
+    start: 2000-01-01
+    end: null
+    latency_days: 1
+    coverage: [68, 6, 98, 38]
+    access: view-only
+    connector: null
+    access_note: Published as WMS map images, so pixel values cannot be downloaded for analysis.
+    licence: NRSC/ISRO
+
+  - id: cop_dem_30
+    variable: elevation
+    title: Copernicus DEM GLO-30
+    repository: AWS Open Data (copernicus-dem-30m)
+    kind: raster
+    resolution_m: 30
+    start: null
+    end: null
+    coverage: [-180, -90, 180, 90]
+    access: open
+    connector: cop_dem_30
+    licence: (c) DLR e.V. 2010-2014 and (c) Airbus 2014-2018, provided under COPERNICUS by EU and ESA
+  - id: cop_dem_90
+    variable: elevation
+    title: Copernicus DEM GLO-90
+    repository: AWS Open Data (copernicus-dem-90m)
+    kind: raster
+    resolution_m: 90
+    start: null
+    end: null
+    coverage: [-180, -90, 180, 90]
+    access: open
+    connector: cop_dem_90
+    licence: (c) DLR e.V. 2010-2014 and (c) Airbus 2014-2018, provided under COPERNICUS by EU and ESA
+
+  - id: jrc_gsw
+    variable: permanent_water
+    title: JRC Global Surface Water occurrence v1.4 (1984-2021)
+    repository: Google Cloud Storage (global-surface-water)
+    kind: raster
+    resolution_m: 30
+    start: null
+    end: null
+    coverage: [-180, -60, 180, 80]
+    access: open
+    connector: jrc_gsw
+    licence: EC JRC / Google, cite Pekel et al. (2016)
+  - id: worldcover_water
+    variable: permanent_water
+    title: ESA WorldCover 2021, permanent water class
+    repository: AWS Open Data (esa-worldcover)
+    kind: raster
+    resolution_m: 10
+    start: null
+    end: null
+    coverage: [-180, -60, 180, 83]
+    access: open
+    proxy: true
+    connector: worldcover_water
+    licence: CC BY 4.0, ESA WorldCover
+
+  - id: worldcover_2021
+    variable: landcover
+    title: ESA WorldCover 10 m 2021 v200
+    repository: AWS Open Data (esa-worldcover)
+    kind: raster
+    resolution_m: 10
+    start: null
+    end: null
+    coverage: [-180, -60, 180, 83]
+    access: open
+    connector: worldcover_2021
+    licence: CC BY 4.0, ESA WorldCover
+  - id: worldcover_2020
+    variable: landcover
+    title: ESA WorldCover 10 m 2020 v100
+    repository: AWS Open Data (esa-worldcover)
+    kind: raster
+    resolution_m: 10
+    start: null
+    end: null
+    coverage: [-180, -60, 180, 83]
+    access: open
+    proxy: true
+    connector: worldcover_2020
+    licence: CC BY 4.0, ESA WorldCover
+
+  - id: cwc_ffs
+    variable: river_discharge
+    title: CWC river levels and flood forecasts
+    repository: Central Water Commission
+    kind: time-series
+    resolution_m: null
+    start: null
+    end: null
+    coverage: [68, 6, 98, 38]
+    access: view-only
+    connector: null
+    access_note: No documented open download API was found for this prototype.
+    licence: CWC, Government of India

@@ -1,0 +1,399 @@
+{
+  "planner": "qwen3-4b",
+  "seconds_per_request": 19.04,
+  "valid_requests": 22,
+  "fully_correct": 19,
+  "place_correct": 22,
+  "dates_correct": 19,
+  "variables_correct": 21,
+  "should_be_refused": 8,
+  "refused": 6,
+  "rows": [
+    {
+      "query": "Assess the flood in Alappuzha, Kerala in August 2018",
+      "should_reject": false,
+      "got": {
+        "place": "Alappuzha",
+        "start": "2018-08-01",
+        "end": "2018-08-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Map flood extent and rainfall for Darbhanga from 2020-07-10 to 2020-08-05",
+      "should_reject": false,
+      "got": {
+        "place": "Darbhanga",
+        "start": "2020-07-10",
+        "end": "2020-08-05",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Which farmland around Sangli was under water in August 2019?",
+      "should_reject": false,
+      "got": {
+        "place": "Sangli",
+        "start": "2019-08-01",
+        "end": "2019-08-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Flood risk for Barpeta between 10 and 30 June 2022",
+      "should_reject": false,
+      "got": {
+        "place": "Barpeta",
+        "start": "2022-06-10",
+        "end": "2022-06-30",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Show inundated built-up areas in Chennai, December 2015",
+      "should_reject": false,
+      "got": {
+        "place": "Chennai",
+        "start": "2015-12-01",
+        "end": "2015-12-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "I need river discharge and rainfall for the Patna flood of September 2019",
+      "should_reject": false,
+      "got": {
+        "place": "Patna",
+        "start": "2019-09-01",
+        "end": "2019-09-30",
+        "extra": [
+          "river_discharge"
+        ]
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "flood map vijayawada sept 2024",
+      "should_reject": false,
+      "got": {
+        "place": "Vijayawada",
+        "start": "2024-09-01",
+        "end": "2024-09-30",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "How much of Kuttanad was submerged in Aug 2018?",
+      "should_reject": false,
+      "got": {
+        "place": "Alappuzha",
+        "start": "2018-08-01",
+        "end": "2018-08-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Assess flooding in Alapuzha, August 2018",
+      "should_reject": false,
+      "got": {
+        "place": "Alappuzha",
+        "start": "2018-08-01",
+        "end": "2018-08-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Dharbanga floods July 2020, please include river levels",
+      "should_reject": false,
+      "got": {
+        "place": "Darbhanga",
+        "start": "2020-07-01",
+        "end": "2020-07-31",
+        "extra": [
+          "river_discharge"
+        ]
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Give me the flood situation in Kochi for the first two weeks of August 2018",
+      "should_reject": false,
+      "got": {
+        "place": "Kochi",
+        "start": "2018-08-01",
+        "end": "2018-08-15",
+        "extra": []
+      },
+      "place": true,
+      "dates": false,
+      "variables": true,
+      "correct": false
+    },
+    {
+      "query": "What happened to the crops near Morigaon during the July 2020 floods?",
+      "should_reject": false,
+      "got": {
+        "place": "Morigaon",
+        "start": "2020-07-01",
+        "end": "2020-07-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "The river burst its banks at Kolhapur in the second half of July 2021. How bad was it?",
+      "should_reject": false,
+      "got": {
+        "place": "Sangli",
+        "start": "2021-07-15",
+        "end": "2021-07-31",
+        "extra": [
+          "river_discharge"
+        ]
+      },
+      "place": true,
+      "dates": false,
+      "variables": false,
+      "correct": false
+    },
+    {
+      "query": "Srinagar, 1 to 20 September 2014, flood assessment",
+      "should_reject": false,
+      "got": {
+        "place": "Srinagar",
+        "start": "2014-09-01",
+        "end": "2014-09-20",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Compare the terrain and flood extent around Surat for 08/2019",
+      "should_reject": false,
+      "got": {
+        "place": "Surat",
+        "start": "2019-08-01",
+        "end": "2019-08-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Was there waterlogging in Haridwar from July to August 2023?",
+      "should_reject": false,
+      "got": {
+        "place": "Haridwar",
+        "start": "2023-07-01",
+        "end": "2023-08-31",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Agast 2018 mein Alappuzha mein baadh ka naksha dikhao",
+      "should_reject": false,
+      "got": {
+        "place": "Alappuzha",
+        "start": "2018-04-01",
+        "end": "2018-04-30",
+        "extra": []
+      },
+      "place": true,
+      "dates": false,
+      "variables": true,
+      "correct": false
+    },
+    {
+      "query": "Heavy rain hit Madras in November 2021. Map the water.",
+      "should_reject": false,
+      "got": {
+        "place": "Chennai",
+        "start": "2021-11-01",
+        "end": "2021-11-30",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Flood exposure of settlements in Assam in June 2022",
+      "should_reject": false,
+      "got": {
+        "place": "Barpeta",
+        "start": "2022-06-01",
+        "end": "2022-06-30",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Retrieve rainfall, streamflow, satellite imagery and elevation for Patna, August 2021, and assess the flood hazard",
+      "should_reject": false,
+      "got": {
+        "place": "Patna",
+        "start": "2021-08-01",
+        "end": "2021-08-31",
+        "extra": [
+          "river_discharge"
+        ]
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Need the inundation picture for Ernakulam, 14th to 22nd August 2018",
+      "should_reject": false,
+      "got": {
+        "place": "Kochi",
+        "start": "2018-08-14",
+        "end": "2018-08-22",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "After the cyclone in early December 2023 (1 to 10 December) which parts of Chennai flooded?",
+      "should_reject": false,
+      "got": {
+        "place": "Chennai",
+        "start": "2023-12-01",
+        "end": "2023-12-10",
+        "extra": []
+      },
+      "place": true,
+      "dates": true,
+      "variables": true,
+      "correct": true
+    },
+    {
+      "query": "Map landslides in Haridwar in August 2023",
+      "should_reject": true,
+      "got": {
+        "place": "Haridwar",
+        "start": "2023-08-01",
+        "end": "2023-08-31",
+        "extra": []
+      },
+      "correct": false
+    },
+    {
+      "query": "Assess the earthquake damage in Srinagar, October 2005",
+      "should_reject": true,
+      "got": {
+        "rejected": "only flood assessment is implemented; the request looks like 'earthquake'"
+      },
+      "correct": true
+    },
+    {
+      "query": "Flood map for August 2018",
+      "should_reject": true,
+      "got": {
+        "rejected": "no study area was given; name a place such as Alappuzha or Darbhanga"
+      },
+      "correct": true
+    },
+    {
+      "query": "Assess the flood in Alappuzha",
+      "should_reject": true,
+      "got": {
+        "place": "Alappuzha",
+        "start": "2023-08-01",
+        "end": "2023-08-31",
+        "extra": []
+      },
+      "correct": false
+    },
+    {
+      "query": "Show the flood in Atlantis in August 2018",
+      "should_reject": true,
+      "got": {
+        "rejected": "no study area was given; name a place such as Alappuzha or Darbhanga"
+      },
+      "correct": true
+    },
+    {
+      "query": "Predict the flood in Patna for August 2031",
+      "should_reject": true,
+      "got": {
+        "rejected": "the requested period is in the future; this system analyses past events"
+      },
+      "correct": true
+    },
+    {
+      "query": "Drought conditions in Sangli in May 2019",
+      "should_reject": true,
+      "got": {
+        "rejected": "only flood assessment is implemented; the request looks like 'drought'"
+      },
+      "correct": true
+    },
+    {
+      "query": "What is the best restaurant in Kochi?",
+      "should_reject": true,
+      "got": {
+        "rejected": "only flood assessment is implemented; the request looks like 'landslide'"
+      },
+      "correct": true
+    }
+  ]
+}

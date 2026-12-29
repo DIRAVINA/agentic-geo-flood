@@ -1,3 +1,3 @@
-"""geoflood: agentic geospatial data discovery, retrieval and integration (flood demo)."""
+"""geoflood: a mini agentic framework for geospatial data discovery, retrieval and integration."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -1,0 +1,368 @@
+{
+  "created": "2026-12-29T09:54:00+00:00",
+  "query": "Map the flood in Darbhanga, Bihar in July 2020 and include river discharge",
+  "plan": {
+    "hazard": "flood",
+    "place": "Darbhanga, Bihar",
+    "bbox": [
+      85.8,
+      26.0,
+      86.15,
+      26.3
+    ],
+    "geoid_m": -64.9,
+    "start": "2020-07-01",
+    "end": "2020-07-31",
+    "variables": [
+      "rainfall",
+      "flood_radar",
+      "elevation",
+      "permanent_water",
+      "landcover",
+      "river_discharge"
+    ],
+    "planner": "rules",
+    "notes": []
+  },
+  "layers": [
+    {
+      "variable": "rainfall",
+      "dataset_id": "imerg_power",
+      "title": "GPM IMERG daily precipitation (NASA POWER archive)",
+      "repository": "AWS Open Data (nasa-power)",
+      "licence": "NASA open data",
+      "source_ids": [
+        "https://nasa-power.s3.us-west-2.amazonaws.com/imerg/temporal/power_imerg_daily_temporal_utc.zarr#IMERG_PRECTOT"
+      ],
+      "acquired": [
+        "2020-07-01",
+        "2020-07-31"
+      ],
+      "crs": null,
+      "resolution": null,
+      "seconds": 1.9,
+      "status": "validated",
+      "checks": {
+        "csv: period": "ok",
+        "csv: values": "ok"
+      },
+      "extra": {
+        "units": "mm/day",
+        "cached": true
+      },
+      "files": {
+        "csv": "rainfall_daily.csv"
+      }
+    },
+    {
+      "variable": "elevation",
+      "dataset_id": "cop_dem_30",
+      "title": "Copernicus DEM GLO-30",
+      "repository": "AWS Open Data (copernicus-dem-30m)",
+      "licence": "(c) DLR e.V. 2010-2014 and (c) Airbus 2014-2018, provided under COPERNICUS by EU and ESA",
+      "source_ids": [
+        "Copernicus_DSM_COG_10_N25_00_E085_00_DEM",
+        "Copernicus_DSM_COG_10_N25_00_E086_00_DEM",
+        "Copernicus_DSM_COG_10_N26_00_E085_00_DEM",
+        "Copernicus_DSM_COG_10_N26_00_E086_00_DEM"
+      ],
+      "acquired": [],
+      "crs": "EPSG:4326",
+      "resolution": 0.0002777777777777778,
+      "seconds": 4.1,
+      "status": "validated",
+      "checks": {
+        "dem: crs": "ok",
+        "dem: coverage": "ok",
+        "dem: values": "ok"
+      },
+      "extra": {
+        "cached": true
+      },
+      "files": {
+        "dem": "dem.tif"
+      }
+    },
+    {
+      "variable": "permanent_water",
+      "dataset_id": "jrc_gsw",
+      "title": "JRC Global Surface Water occurrence v1.4 (1984-2021)",
+      "repository": "Google Cloud Storage (global-surface-water)",
+      "licence": "EC JRC / Google, cite Pekel et al. (2016)",
+      "source_ids": [
+        "occurrence_80E_30Nv1_4_2021"
+      ],
+      "acquired": [],
+      "crs": "EPSG:4326",
+      "resolution": 0.00025,
+      "seconds": 0.8,
+      "status": "validated",
+      "checks": {
+        "occurrence: crs": "ok",
+        "occurrence: coverage": "ok",
+        "occurrence: values": "ok"
+      },
+      "extra": {
+        "cached": true
+      },
+      "files": {
+        "occurrence": "water_occurrence.tif"
+      }
+    },
+    {
+      "variable": "landcover",
+      "dataset_id": "worldcover_2021",
+      "title": "ESA WorldCover 10 m 2021 v200",
+      "repository": "AWS Open Data (esa-worldcover)",
+      "licence": "CC BY 4.0, ESA WorldCover",
+      "source_ids": [
+        "ESA_WorldCover_10m_2021_v200_N24E084_Map"
+      ],
+      "acquired": [],
+      "crs": "EPSG:4326",
+      "resolution": 8.333333333333333e-05,
+      "seconds": 2.1,
+      "status": "validated",
+      "checks": {
+        "landcover: crs": "ok",
+        "landcover: coverage": "ok",
+        "landcover: values": "ok"
+      },
+      "extra": {
+        "cached": true
+      },
+      "files": {
+        "landcover": "landcover.tif"
+      }
+    },
+    {
+      "variable": "flood_radar",
+      "dataset_id": "s1_grd_aws",
+      "title": "Sentinel-1 GRD IW, VV polarisation",
+      "repository": "AWS Open Data (sentinel-s1-l1c)",
+      "licence": "Copernicus Sentinel data, free and open",
+      "source_ids": [
+        "S1A_IW_GRDH_1SDV_20200723T122130_20200723T122155_033582_03E44B_70E2",
+        "S1A_IW_GRDH_1SDV_20200723T122155_20200723T122220_033582_03E44B_DB1D",
+        "S1A_IW_GRDH_1SDV_20200605T122127_20200605T122152_032882_03CF05_100E",
+        "S1A_IW_GRDH_1SDV_20200605T122152_20200605T122217_032882_03CF05_55DD"
+      ],
+      "acquired": [
+        "2020-07-23",
+        "2020-06-05"
+      ],
+      "crs": "EPSG:32645",
+      "resolution": 20.0,
+      "seconds": 53.3,
+      "status": "validated",
+      "checks": {
+        "flood: crs": "ok",
+        "flood: coverage": "ok",
+        "flood: values": "ok",
+        "reference: crs": "ok",
+        "reference: coverage": "ok",
+        "reference: values": "ok",
+        "acquisition date": "ok"
+      },
+      "extra": {
+        "relative_orbit": 85,
+        "peak_used": "2020-07-19",
+        "geolocation_residual_px": 0.0,
+        "sensor": "sar",
+        "cached": true
+      },
+      "files": {
+        "flood": "s1_vv_flood_db.tif",
+        "reference": "s1_vv_reference_db.tif"
+      }
+    }
+  ],
+  "discovery": {
+    "rainfall": [
+      {
+        "id": "imerg_power",
+        "title": "GPM IMERG daily precipitation (NASA POWER archive)",
+        "repository": "AWS Open Data (nasa-power)",
+        "score": 0.94,
+        "reason": "resolution 1.00, fitness 1.00, freshness 0.70"
+      },
+      {
+        "id": "persiann_cdr",
+        "title": "PERSIANN-CDR daily precipitation v01r01",
+        "repository": "AWS Open Data (NOAA CDR)",
+        "score": 0.714,
+        "reason": "resolution 0.44, fitness 1.00, freshness 0.70"
+      },
+      {
+        "id": "merra2_power",
+        "title": "MERRA-2 bias-corrected daily precipitation (NASA POWER archive)",
+        "repository": "AWS Open Data (nasa-power)",
+        "score": 0.66,
+        "reason": "resolution 0.30, fitness 1.00, freshness 0.70"
+      },
+      {
+        "id": "imd_gridded",
+        "title": "IMD 0.25 degree gridded daily rainfall",
+        "repository": "India Meteorological Department",
+        "score": 0.0,
+        "reason": "Open through the imdlib package. Not connected in this prototype."
+      }
+    ],
+    "flood_radar": [
+      {
+        "id": "s1_grd_aws",
+        "title": "Sentinel-1 GRD IW, VV polarisation",
+        "repository": "AWS Open Data (sentinel-s1-l1c)",
+        "score": 1.0,
+        "reason": "resolution 1.00, fitness 1.00, freshness 1.00"
+      },
+      {
+        "id": "s2_l2a_cogs",
+        "title": "Sentinel-2 L2A water index (optical alternative)",
+        "repository": "AWS Open Data (sentinel-cogs)",
+        "score": 0.52,
+        "reason": "resolution 0.50, fitness 0.30, freshness 1.00"
+      },
+      {
+        "id": "bhuvan_flood",
+        "title": "Bhuvan / NRSC flood inundation layers",
+        "repository": "ISRO Bhuvan",
+        "score": 0.0,
+        "reason": "Published as WMS map images, so pixel values cannot be downloaded for analysis."
+      }
+    ],
+    "elevation": [
+      {
+        "id": "cop_dem_30",
+        "title": "Copernicus DEM GLO-30",
+        "repository": "AWS Open Data (copernicus-dem-30m)",
+        "score": 1.0,
+        "reason": "resolution 1.00, fitness 1.00, freshness 1.00"
+      },
+      {
+        "id": "cop_dem_90",
+        "title": "Copernicus DEM GLO-90",
+        "repository": "AWS Open Data (copernicus-dem-90m)",
+        "score": 0.755,
+        "reason": "resolution 0.39, fitness 1.00, freshness 1.00"
+      }
+    ],
+    "permanent_water": [
+      {
+        "id": "jrc_gsw",
+        "title": "JRC Global Surface Water occurrence v1.4 (1984-2021)",
+        "repository": "Google Cloud Storage (global-surface-water)",
+        "score": 1.0,
+        "reason": "resolution 1.00, fitness 1.00, freshness 1.00"
+      },
+      {
+        "id": "worldcover_water",
+        "title": "ESA WorldCover 2021, permanent water class",
+        "repository": "AWS Open Data (esa-worldcover)",
+        "score": 0.8,
+        "reason": "resolution 1.00, fitness 0.50, freshness 1.00"
+      }
+    ],
+    "landcover": [
+      {
+        "id": "worldcover_2021",
+        "title": "ESA WorldCover 10 m 2021 v200",
+        "repository": "AWS Open Data (esa-worldcover)",
+        "score": 1.0,
+        "reason": "resolution 1.00, fitness 1.00, freshness 1.00"
+      },
+      {
+        "id": "worldcover_2020",
+        "title": "ESA WorldCover 10 m 2020 v100",
+        "repository": "AWS Open Data (esa-worldcover)",
+        "score": 0.8,
+        "reason": "resolution 1.00, fitness 0.50, freshness 1.00"
+      }
+    ],
+    "river_discharge": [
+      {
+        "id": "cwc_ffs",
+        "title": "CWC river levels and flood forecasts",
+        "repository": "Central Water Commission",
+        "score": 0.0,
+        "reason": "No documented open download API was found for this prototype."
+      }
+    ]
+  },
+  "gaps": {
+    "river_discharge": "No documented open download API was found for this prototype."
+  },
+  "processing": {
+    "grid_crs": "EPSG:32645",
+    "grid_m": 20,
+    "shape": [
+      1676,
+      1763
+    ],
+    "threshold_flood_db": -13.924846649169922,
+    "threshold_reference_db": -12.0
+  },
+  "statistics": {
+    "study_area_km2": 1181.9,
+    "land_observed_km2": 1181.9,
+    "permanent_water_km2": 0.0,
+    "water_in_reference_km2": 9.0,
+    "new_flood_km2": 418.0,
+    "new_flood_percent_of_land": 35.4,
+    "new_flood_by_landcover_km2": {
+      "Tree cover": 1.26,
+      "Shrubland": 0.0,
+      "Grassland": 2.53,
+      "Cropland": 410.25,
+      "Built-up": 0.02,
+      "Bare": 0.93,
+      "Herbaceous wetland": 0.59
+    },
+    "risk_class_km2": {
+      "low": 762.6,
+      "medium": 6.8,
+      "high": 412.5
+    },
+    "rain_total_mm": 431.7,
+    "rain_peak_mm": 67.4,
+    "rain_peak_day": "2020-07-19"
+  },
+  "timings_s": {
+    "plan": 0.0,
+    "discover": 0.01,
+    "retrieve": 0.01,
+    "validate": 0.2,
+    "process": 1.34,
+    "assess": 0.13
+  },
+  "log": [
+    "[planner] Darbhanga, Bihar, 2020-07-01 to 2020-07-31, needs rainfall, flood_radar, elevation, permanent_water, landcover, river_discharge (rules)",
+    "[discovery] rainfall: imerg_power (0.94) > persiann_cdr (0.714) > merra2_power (0.66)",
+    "[discovery] flood_radar: s1_grd_aws (1.0) > s2_l2a_cogs (0.52)",
+    "[discovery] elevation: cop_dem_30 (1.0) > cop_dem_90 (0.755)",
+    "[discovery] permanent_water: jrc_gsw (1.0) > worldcover_water (0.8)",
+    "[discovery] landcover: worldcover_2021 (1.0) > worldcover_2020 (0.8)",
+    "[discovery] river_discharge: no usable source",
+    "[retrieval] river_discharge: gap, No documented open download API was found for this prototype.",
+    "[retrieval] imerg_power: ok (cached)",
+    "[retrieval] cop_dem_30: ok (cached)",
+    "[retrieval] jrc_gsw: ok (cached)",
+    "[retrieval] worldcover_2021: ok (cached)",
+    "[validation] imerg_power: accepted",
+    "[validation] cop_dem_30: accepted",
+    "[validation] jrc_gsw: accepted",
+    "[validation] worldcover_2021: accepted",
+    "[retrieval] s1_grd_aws: ok (cached)",
+    "[validation] s1_grd_aws: accepted",
+    "[processing] harmonised to EPSG:32645, 20 m, 1676 x 1763 cells",
+    "[risk] new flood water 418.0 km2",
+    "[report] written to /home/user/agentic-geo-flood/outputs/darbhanga_2020"
+  ],
+  "outputs": {
+    "water_class": "water_class.tif",
+    "risk": "risk.tif",
+    "risk_class": "risk_class.tif",
+    "susceptibility": "susceptibility.tif",
+    "maps": "maps.png"
+  }
+}
