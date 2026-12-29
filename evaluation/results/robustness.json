@@ -1,0 +1,731 @@
+{
+  "scenarios_per_system": 20,
+  "rows": [
+    {
+      "system": "complete system",
+      "variable": "rainfall",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "persiann_cdr",
+      "new_flood_km2": 140.7,
+      "seconds": 55.3
+    },
+    {
+      "system": "complete system",
+      "variable": "rainfall",
+      "fault": "empty",
+      "outcome": "correct",
+      "replacement": "persiann_cdr",
+      "new_flood_km2": 140.7,
+      "seconds": 2.3
+    },
+    {
+      "system": "complete system",
+      "variable": "rainfall",
+      "fault": "wrong_area",
+      "outcome": "correct",
+      "replacement": "persiann_cdr",
+      "new_flood_km2": 140.7,
+      "seconds": 2.0
+    },
+    {
+      "system": "complete system",
+      "variable": "rainfall",
+      "fault": "bad_values",
+      "outcome": "correct",
+      "replacement": "persiann_cdr",
+      "new_flood_km2": 140.7,
+      "seconds": 2.0
+    },
+    {
+      "system": "complete system",
+      "variable": "flood_radar",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "s2_l2a_cogs",
+      "new_flood_km2": 302.2,
+      "seconds": 8.0
+    },
+    {
+      "system": "complete system",
+      "variable": "flood_radar",
+      "fault": "empty",
+      "outcome": "correct",
+      "replacement": "s2_l2a_cogs",
+      "new_flood_km2": 302.2,
+      "seconds": 1.2
+    },
+    {
+      "system": "complete system",
+      "variable": "flood_radar",
+      "fault": "wrong_area",
+      "outcome": "correct",
+      "replacement": "s2_l2a_cogs",
+      "new_flood_km2": 302.2,
+      "seconds": 1.6
+    },
+    {
+      "system": "complete system",
+      "variable": "flood_radar",
+      "fault": "bad_values",
+      "outcome": "correct",
+      "replacement": "s2_l2a_cogs",
+      "new_flood_km2": 302.2,
+      "seconds": 1.2
+    },
+    {
+      "system": "complete system",
+      "variable": "elevation",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "cop_dem_90",
+      "new_flood_km2": 142.2,
+      "seconds": 3.0
+    },
+    {
+      "system": "complete system",
+      "variable": "elevation",
+      "fault": "empty",
+      "outcome": "correct",
+      "replacement": "cop_dem_90",
+      "new_flood_km2": 142.2,
+      "seconds": 2.0
+    },
+    {
+      "system": "complete system",
+      "variable": "elevation",
+      "fault": "wrong_area",
+      "outcome": "correct",
+      "replacement": "cop_dem_90",
+      "new_flood_km2": 142.2,
+      "seconds": 2.1
+    },
+    {
+      "system": "complete system",
+      "variable": "elevation",
+      "fault": "bad_values",
+      "outcome": "correct",
+      "replacement": "cop_dem_90",
+      "new_flood_km2": 142.2,
+      "seconds": 2.0
+    },
+    {
+      "system": "complete system",
+      "variable": "permanent_water",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "worldcover_water",
+      "new_flood_km2": 130.6,
+      "seconds": 4.1
+    },
+    {
+      "system": "complete system",
+      "variable": "permanent_water",
+      "fault": "empty",
+      "outcome": "correct",
+      "replacement": "worldcover_water",
+      "new_flood_km2": 130.6,
+      "seconds": 2.5
+    },
+    {
+      "system": "complete system",
+      "variable": "permanent_water",
+      "fault": "wrong_area",
+      "outcome": "correct",
+      "replacement": "worldcover_water",
+      "new_flood_km2": 130.6,
+      "seconds": 2.4
+    },
+    {
+      "system": "complete system",
+      "variable": "permanent_water",
+      "fault": "bad_values",
+      "outcome": "correct",
+      "replacement": "worldcover_water",
+      "new_flood_km2": 130.6,
+      "seconds": 2.4
+    },
+    {
+      "system": "complete system",
+      "variable": "landcover",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "worldcover_2020",
+      "new_flood_km2": 140.7,
+      "seconds": 4.0
+    },
+    {
+      "system": "complete system",
+      "variable": "landcover",
+      "fault": "empty",
+      "outcome": "correct",
+      "replacement": "worldcover_2020",
+      "new_flood_km2": 140.7,
+      "seconds": 2.1
+    },
+    {
+      "system": "complete system",
+      "variable": "landcover",
+      "fault": "wrong_area",
+      "outcome": "correct",
+      "replacement": "worldcover_2020",
+      "new_flood_km2": 140.7,
+      "seconds": 2.2
+    },
+    {
+      "system": "complete system",
+      "variable": "landcover",
+      "fault": "bad_values",
+      "outcome": "correct",
+      "replacement": "worldcover_2020",
+      "new_flood_km2": 140.7,
+      "seconds": 2.3
+    },
+    {
+      "system": "no validation agent",
+      "variable": "rainfall",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "persiann_cdr",
+      "new_flood_km2": 140.7,
+      "seconds": 1.9
+    },
+    {
+      "system": "no validation agent",
+      "variable": "rainfall",
+      "fault": "empty",
+      "outcome": "crashed",
+      "error": "ValueError: Encountered all NA values"
+    },
+    {
+      "system": "no validation agent",
+      "variable": "rainfall",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "imerg_power",
+      "new_flood_km2": 40.5,
+      "seconds": 47.0
+    },
+    {
+      "system": "no validation agent",
+      "variable": "rainfall",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "imerg_power",
+      "new_flood_km2": 34.8,
+      "seconds": 43.4
+    },
+    {
+      "system": "no validation agent",
+      "variable": "flood_radar",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "s2_l2a_cogs",
+      "new_flood_km2": 302.2,
+      "seconds": 1.1
+    },
+    {
+      "system": "no validation agent",
+      "variable": "flood_radar",
+      "fault": "empty",
+      "outcome": "crashed",
+      "error": "IndexError: index -1 is out of bounds for axis 0 with size 0"
+    },
+    {
+      "system": "no validation agent",
+      "variable": "flood_radar",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "s1_grd_aws",
+      "new_flood_km2": 140.7,
+      "seconds": 2.4
+    },
+    {
+      "system": "no validation agent",
+      "variable": "flood_radar",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "s1_grd_aws",
+      "new_flood_km2": 0.0,
+      "seconds": 1.4
+    },
+    {
+      "system": "no validation agent",
+      "variable": "elevation",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "cop_dem_90",
+      "new_flood_km2": 142.2,
+      "seconds": 1.9
+    },
+    {
+      "system": "no validation agent",
+      "variable": "elevation",
+      "fault": "empty",
+      "outcome": "damaged data used",
+      "replacement": "cop_dem_30",
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "no validation agent",
+      "variable": "elevation",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "cop_dem_30",
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "no validation agent",
+      "variable": "elevation",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "cop_dem_30",
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "no validation agent",
+      "variable": "permanent_water",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "worldcover_water",
+      "new_flood_km2": 130.6,
+      "seconds": 2.2
+    },
+    {
+      "system": "no validation agent",
+      "variable": "permanent_water",
+      "fault": "empty",
+      "outcome": "damaged data used",
+      "replacement": "jrc_gsw",
+      "new_flood_km2": 141.3,
+      "seconds": 1.8
+    },
+    {
+      "system": "no validation agent",
+      "variable": "permanent_water",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "jrc_gsw",
+      "new_flood_km2": 141.3,
+      "seconds": 1.8
+    },
+    {
+      "system": "no validation agent",
+      "variable": "permanent_water",
+      "fault": "bad_values",
+      "outcome": "crashed",
+      "error": "IndexError: index -1 is out of bounds for axis 0 with size 0"
+    },
+    {
+      "system": "no validation agent",
+      "variable": "landcover",
+      "fault": "down",
+      "outcome": "correct",
+      "replacement": "worldcover_2020",
+      "new_flood_km2": 140.7,
+      "seconds": 1.8
+    },
+    {
+      "system": "no validation agent",
+      "variable": "landcover",
+      "fault": "empty",
+      "outcome": "damaged data used",
+      "replacement": "worldcover_2021",
+      "new_flood_km2": 140.7,
+      "seconds": 1.7
+    },
+    {
+      "system": "no validation agent",
+      "variable": "landcover",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "worldcover_2021",
+      "new_flood_km2": 140.7,
+      "seconds": 1.7
+    },
+    {
+      "system": "no validation agent",
+      "variable": "landcover",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "worldcover_2021",
+      "new_flood_km2": 140.7,
+      "seconds": 2.0
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "rainfall",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 2.0
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "rainfall",
+      "fault": "empty",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 2.2
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "rainfall",
+      "fault": "wrong_area",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 2.0
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "rainfall",
+      "fault": "bad_values",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 2.1
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "flood_radar",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": null,
+      "seconds": 0.9
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "flood_radar",
+      "fault": "empty",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": null,
+      "seconds": 1.1
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "flood_radar",
+      "fault": "wrong_area",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": null,
+      "seconds": 1.5
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "flood_radar",
+      "fault": "bad_values",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": null,
+      "seconds": 1.1
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "elevation",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 142.5,
+      "seconds": 1.7
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "elevation",
+      "fault": "empty",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "elevation",
+      "fault": "wrong_area",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "elevation",
+      "fault": "bad_values",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 142.5,
+      "seconds": 2.0
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "permanent_water",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 141.3,
+      "seconds": 1.7
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "permanent_water",
+      "fault": "empty",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 141.3,
+      "seconds": 1.7
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "permanent_water",
+      "fault": "wrong_area",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 141.3,
+      "seconds": 1.8
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "permanent_water",
+      "fault": "bad_values",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 141.3,
+      "seconds": 1.8
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "landcover",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 1.4
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "landcover",
+      "fault": "empty",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 1.6
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "landcover",
+      "fault": "wrong_area",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 1.9
+    },
+    {
+      "system": "no recovery loop",
+      "variable": "landcover",
+      "fault": "bad_values",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 1.7
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "rainfall",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 2.0
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "rainfall",
+      "fault": "empty",
+      "outcome": "crashed",
+      "error": "ValueError: Encountered all NA values"
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "rainfall",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "imerg_power",
+      "new_flood_km2": 40.5,
+      "seconds": 1.9
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "rainfall",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "imerg_power",
+      "new_flood_km2": 34.8,
+      "seconds": 2.0
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "flood_radar",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": null,
+      "seconds": 0.8
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "flood_radar",
+      "fault": "empty",
+      "outcome": "crashed",
+      "error": "IndexError: index -1 is out of bounds for axis 0 with size 0"
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "flood_radar",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "s1_grd_aws",
+      "new_flood_km2": 140.7,
+      "seconds": 2.4
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "flood_radar",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "s1_grd_aws",
+      "new_flood_km2": 0.0,
+      "seconds": 1.3
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "elevation",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 142.5,
+      "seconds": 1.6
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "elevation",
+      "fault": "empty",
+      "outcome": "damaged data used",
+      "replacement": "cop_dem_30",
+      "new_flood_km2": 142.5,
+      "seconds": 1.9
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "elevation",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "cop_dem_30",
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "elevation",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "cop_dem_30",
+      "new_flood_km2": 142.5,
+      "seconds": 1.8
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "permanent_water",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 141.3,
+      "seconds": 1.5
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "permanent_water",
+      "fault": "empty",
+      "outcome": "damaged data used",
+      "replacement": "jrc_gsw",
+      "new_flood_km2": 141.3,
+      "seconds": 1.7
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "permanent_water",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "jrc_gsw",
+      "new_flood_km2": 141.3,
+      "seconds": 1.8
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "permanent_water",
+      "fault": "bad_values",
+      "outcome": "crashed",
+      "error": "IndexError: index -1 is out of bounds for axis 0 with size 0"
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "landcover",
+      "fault": "down",
+      "outcome": "variable missing",
+      "replacement": null,
+      "new_flood_km2": 140.7,
+      "seconds": 1.3
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "landcover",
+      "fault": "empty",
+      "outcome": "damaged data used",
+      "replacement": "worldcover_2021",
+      "new_flood_km2": 140.7,
+      "seconds": 1.7
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "landcover",
+      "fault": "wrong_area",
+      "outcome": "damaged data used",
+      "replacement": "worldcover_2021",
+      "new_flood_km2": 140.7,
+      "seconds": 1.6
+    },
+    {
+      "system": "fixed script (neither)",
+      "variable": "landcover",
+      "fault": "bad_values",
+      "outcome": "damaged data used",
+      "replacement": "worldcover_2021",
+      "new_flood_km2": 140.7,
+      "seconds": 1.9
+    }
+  ],
+  "summary": {
+    "complete system": {
+      "correct": 20
+    },
+    "no validation agent": {
+      "correct": 5,
+      "crashed": 3,
+      "damaged data used": 12
+    },
+    "no recovery loop": {
+      "variable missing": 20
+    },
+    "fixed script (neither)": {
+      "variable missing": 5,
+      "crashed": 3,
+      "damaged data used": 12
+    }
+  }
+}

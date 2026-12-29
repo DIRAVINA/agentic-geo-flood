@@ -1,0 +1,17 @@
+# Study areas: name, other names, bounding box [min_lon, min_lat, max_lon, max_lat] (EPSG:4326).
+# Coordinates always come from this file, never from the language model.
+# geoid_m is the EGM96 geoid height at the box centre; radar geolocation needs heights above the ellipsoid.
+# Boxes are hand-drawn and approximate. Add a place by adding an entry.
+places:
+  - {name: Alappuzha, state: Kerala, aliases: [Alleppey, Kuttanad, Kerala, Chengannur], bbox: [76.30, 9.20, 76.65, 9.55], geoid_m: -95.5}
+  - {name: Kochi, state: Kerala, aliases: [Cochin, Ernakulam, Aluva], bbox: [76.20, 9.95, 76.50, 10.25], geoid_m: -95.2}
+  - {name: Chennai, state: Tamil Nadu, aliases: [Madras], bbox: [80.05, 12.85, 80.35, 13.15], geoid_m: -92.2}
+  - {name: Darbhanga, state: Bihar, aliases: [Bihar, Kosi, Bagmati], bbox: [85.80, 26.00, 86.15, 26.30], geoid_m: -64.9}
+  - {name: Patna, state: Bihar, aliases: [], bbox: [84.95, 25.45, 85.30, 25.75], geoid_m: -64.1}
+  - {name: Barpeta, state: Assam, aliases: [Assam, Brahmaputra valley], bbox: [90.85, 26.20, 91.20, 26.50], geoid_m: -48.3}
+  - {name: Morigaon, state: Assam, aliases: [Kaziranga, Nagaon], bbox: [92.15, 26.15, 92.50, 26.45], geoid_m: -50.7}
+  - {name: Sangli, state: Maharashtra, aliases: [Kolhapur, Krishna basin], bbox: [74.40, 16.70, 74.70, 17.00], geoid_m: -77.8}
+  - {name: Vijayawada, state: Andhra Pradesh, aliases: [Budameru], bbox: [80.50, 16.40, 80.80, 16.70], geoid_m: -79.8}
+  - {name: Srinagar, state: Jammu and Kashmir, aliases: [Jhelum, Kashmir], bbox: [74.65, 33.95, 74.95, 34.25], geoid_m: -33.1}
+  - {name: Haridwar, state: Uttarakhand, aliases: [Uttarakhand, Roorkee, Hardwar], bbox: [77.90, 29.70, 78.20, 30.00], geoid_m: -49.8}
+  - {name: Surat, state: Gujarat, aliases: [Tapi], bbox: [72.70, 21.05, 73.00, 21.35], geoid_m: -60.8}
